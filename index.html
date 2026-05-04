@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Pide Rápido</title>
+
+<style>
+  body{
+    font-family: Arial;
+    margin:0;
+    padding:20px;
+    color:white;
+
+    background-image:url("fondo.jpg");
+    background-size:cover;
+    background-position:center;
+  }
+
+  body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    z-index:-1;
+  }
+
+  h1{text-align:center;}
+
+  .box{
+    background:rgba(0,0,0,0.6);
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:10px;
+  }
+
+  select, input, button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border:none;
+    border-radius:5px;
+  }
+
+  button{
+    background:green;
+    color:white;
+    cursor:pointer;
+  }
+
+  .send{
+    background:orange;
+    font-weight:bold;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>🍽️ Pide Rápido</h1>
+
+<!-- MESA -->
+<div class="box">
+  <h3>🪑 Número de mesa</h3>
+  <select id="mesa">
+    <option>1</option><option>2</option><option>3</option>
+    <option>4</option><option>5</option><option>6</option>
+    <option>7</option><option>8</option><option>9</option>
+    <option>10</option><option>11</option><option>12</option>
+    <option>13</option>
+  </select>
+</div>
+
+<!-- TIPO -->
+<div class="box">
+  <h3>Tipo de pedido</h3>
+  <select id="tipo">
+    <option>Para llevar</option>
+    <option>Para comer aquí</option>
+  </select>
+</div>
+
+<!-- PLATO -->
+<div class="box">
+  <h3>Plato principal</h3>
+  <select id="plato">
+    <option>Bandeja</option>
+    <option>Completo</option>
+    <option>Caldo</option>
+  </select>
+</div>
+
+<!-- PROTEÍNA -->
+<div class="box">
+  <h3>Proteína</h3>
+  <select id="proteina">
+    <option>Pollo</option>
+    <option>Carne</option>
+    <option>Costilla BBQ</option>
+    <option>Tilapia frita</option>
+    <option>Bistec asado</option>
+  </select>
+</div>
+
+<!-- PRINCIPIO -->
+<div class="box">
+  <h3>🍚 Principio</h3>
+  <p>Frijol</p>
+</div>
+
+<!-- DESAYUNO -->
+<div class="box">
+  <h3>🍳 Desayunos</h3>
+  <select id="desayuno">
+    <option>Ninguno</option>
+    <option>Bistec</option>
+    <option>Hígado</option>
+    <option>Huevos al gusto</option>
+  </select>
+</div>
+
+<!-- BEBIDA -->
+<div class="box">
+  <h3>🥤 Bebidas</h3>
+  <select id="bebida">
+    <option>Ninguna</option>
+    <option>Limonada</option>
+    <option>Café negro</option>
+    <option>Café con leche</option>
+  </select>
+</div>
+
+<!-- CANTIDAD -->
+<div class="box">
+  <h3>🔢 Cantidad</h3>
+  <input type="number" id="cantidad" value="1" min="1" max="50">
+</div>
+
+<!-- PEDIDO -->
+<div class="box">
+  <h3>📦 Pedido</h3>
+  <div id="lista">Vacío</div>
+</div>
+
+<button onclick="agregar()">Agregar al pedido</button>
+<button class="send" onclick="enviar()">Enviar pedido</button>
+
+<script>
+
+let pedido = [];
+
+function agregar(){
+
+  let mesa = document.getElementById("mesa").value;
+  let tipo = document.getElementById("tipo").value;
+  let plato = document.getElementById("plato").value;
+  let proteina = document.getElementById("proteina").value;
+  let desayuno = document.getElementById("desayuno").value;
+  let bebida = document.getElementById("bebida").value;
+  let cantidad = document.getElementById("cantidad").value || 1;
+
+  let item = `${cantidad} x ${tipo} - ${plato} con ${proteina} | Principio: Frijol`;
+
+  if(desayuno !== "Ninguno"){
+    item += " | Desayuno: " + desayuno;
+  }
+
+  if(bebida !== "Ninguna"){
+    item += " | Bebida: " + bebida;
+  }
+
+  pedido.push(item);
+
+  actualizar();
+
+}
+
+function actualizar(){
+
+  let lista = document.getElementById("lista");
+
+  if(pedido.length === 0){
+    lista.innerHTML = "Vacío";
+  } else {
+    lista.innerHTML = pedido.join("<br>");
+  }
+
+}
+
+function enviar(){
+
+  if(pedido.length === 0){
+    alert("Agrega algo primero");
+    return;
+  }
+
+  let numero = "573128130374";
+  let mesa = document.getElementById("mesa").value;
+
+  let mensaje =
+`Mesa: ${mesa}
+
+Pedido:
+${pedido.join("\n")}
+
+Precios:
+- Completo para llevar: 16.000
+- Completo aquí: 15.000
+- Bandeja: 14.000
+- Caldo: 16.000`;
+
+  let url = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensaje);
+
+  window.open(url, "_blank");
+}
+
+</script>
+
+</body>
+</html>
