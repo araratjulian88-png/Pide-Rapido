@@ -10,7 +10,6 @@
     margin:0;
     padding:20px;
     color:white;
-
     background-image:url("fondo.jpg");
     background-size:cover;
     background-position:center;
@@ -65,6 +64,7 @@
 <div class="box">
   <h3>🪑 Número de mesa</h3>
   <select id="mesa">
+    <option value="">-- Selecciona mesa --</option>
     <option>1</option><option>2</option><option>3</option>
     <option>4</option><option>5</option><option>6</option>
     <option>7</option><option>8</option><option>9</option>
@@ -77,6 +77,7 @@
 <div class="box">
   <h3>Tipo de pedido</h3>
   <select id="tipo">
+    <option value="">-- Selecciona --</option>
     <option>Para llevar</option>
     <option>Para comer aquí</option>
   </select>
@@ -86,6 +87,7 @@
 <div class="box">
   <h3>Plato principal</h3>
   <select id="plato">
+    <option value="">-- Selecciona --</option>
     <option>Bandeja</option>
     <option>Completo</option>
     <option>Caldo</option>
@@ -96,11 +98,15 @@
 <div class="box">
   <h3>Proteína</h3>
   <select id="proteina">
+    <option value="">-- Selecciona --</option>
     <option>Pollo</option>
-    <option>Carne</option>
-    <option>Costilla BBQ</option>
+    <option>Carne encebollada</option>
+    <option>Carne en bistec</option>
+    <option>Costilla a la BBQ</option>
+    <option>Chuleta asada</option>
     <option>Tilapia frita</option>
-    <option>Bistec asado</option>
+    <option>Hígado</option>
+    <option>Pollo sudado</option>
   </select>
 </div>
 
@@ -114,6 +120,7 @@
 <div class="box">
   <h3>🍳 Desayunos</h3>
   <select id="desayuno">
+    <option value="">-- Selecciona --</option>
     <option>Ninguno</option>
     <option>Bistec</option>
     <option>Hígado</option>
@@ -125,6 +132,7 @@
 <div class="box">
   <h3>🥤 Bebidas</h3>
   <select id="bebida">
+    <option value="">-- Selecciona --</option>
     <option>Ninguna</option>
     <option>Limonada</option>
     <option>Café negro</option>
@@ -157,28 +165,32 @@ function agregar(){
   let tipo = document.getElementById("tipo").value;
   let plato = document.getElementById("plato").value;
   let proteina = document.getElementById("proteina").value;
+
+  if(!mesa || !tipo || !plato || !proteina){
+    alert("Por favor completa todos los campos");
+    return;
+  }
+
   let desayuno = document.getElementById("desayuno").value;
   let bebida = document.getElementById("bebida").value;
   let cantidad = document.getElementById("cantidad").value || 1;
 
   let item = `${cantidad} x ${tipo} - ${plato} con ${proteina} | Principio: Frijol`;
 
-  if(desayuno !== "Ninguno"){
+  if(desayuno && desayuno !== "Ninguno"){
     item += " | Desayuno: " + desayuno;
   }
 
-  if(bebida !== "Ninguna"){
+  if(bebida && bebida !== "Ninguna"){
     item += " | Bebida: " + bebida;
   }
 
   pedido.push(item);
 
   actualizar();
-
 }
 
 function actualizar(){
-
   let lista = document.getElementById("lista");
 
   if(pedido.length === 0){
@@ -186,7 +198,6 @@ function actualizar(){
   } else {
     lista.innerHTML = pedido.join("<br>");
   }
-
 }
 
 function enviar(){
@@ -209,7 +220,7 @@ Precios:
 - Completo para llevar: 16.000
 - Completo aquí: 15.000
 - Bandeja: 14.000
-- Caldo: 16.000`;
+- Caldo: 6.000`;
 
   let url = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensaje);
 
